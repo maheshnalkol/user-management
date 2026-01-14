@@ -1,0 +1,31 @@
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.summary-card {
+  background: #6f58c9;
+  color: white;
+  border-radius: 12px;
+  padding: 16px;
+
+  h4 {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-size: 28px;
+    margin: 0 0 12px 0;
+  }
+
+  .status {
+    font-size: 12px;
+    opacity: 0.9;
+    display: flex;
+    justify-content: space-between;
+  }
+}

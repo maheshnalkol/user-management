@@ -1,0 +1,31 @@
+<div class="summary-grid">
+
+  <mat-card class="summary-card">
+    <h4>Hostel Admin Count</h4>
+    <h2>{{ adminCount | number:'2.0' }}</h2>
+
+    <div class="status">
+      <span>Inactive - 01</span>
+    </div>
+  </mat-card>
+
+  <mat-card class="summary-card">
+    <h4>Hostel Staff Count</h4>
+    <h2>{{ staffCount }}</h2>
+
+    <div class="status">
+      <span>Active - {{ staffCount }}</span>
+    </div>
+  </mat-card>
+
+  <mat-card class="summary-card">
+    <h4>Hostel Students Count</h4>
+    <h2>{{ studentCount }}</h2>
+
+    <div class="status">
+      <span>Active - 150</span>
+      <span>Inactive - 50</span>
+    </div>
+  </mat-card>
+
+</div>

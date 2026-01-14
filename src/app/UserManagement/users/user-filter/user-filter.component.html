@@ -1,0 +1,26 @@
+<div class="filters-row">
+
+  <!-- Role Dropdown -->
+  <mat-form-field appearance="outline" class="role-select">
+    <mat-select
+      [value]="selectedRole"
+      (selectionChange)="onRoleChange($event.value)">
+      <mat-option *ngFor="let role of roles" [value]="role.value">
+        {{ role.label }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Status Pills -->
+  <div class="status-pills">
+    <button
+      *ngFor="let status of statuses"
+      mat-button
+      class="pill"
+      [class.active]="selectedStatus === status"
+      (click)="onStatusSelect(status)">
+      {{ status | titlecase }}
+    </button>
+  </div>
+
+</div>

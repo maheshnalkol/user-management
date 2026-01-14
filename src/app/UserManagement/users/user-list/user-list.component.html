@@ -1,0 +1,38 @@
+<div class="users-page">
+
+  <!-- Header -->
+  <app-users-header
+    (search)="onSearch($event)"
+    (statusChange)="onStatusChange($event)">
+  </app-users-header>
+
+  <app-user-summary
+  [adminCount]="5"
+  [staffCount]="10"
+  [studentCount]="200">
+</app-user-summary>
+
+<app-user-filter
+  (roleChange)="onRoleChange($event)"
+  (statusChange)="onStatusChange($event)">
+</app-user-filter>
+
+  <!-- Loading state -->
+  <div *ngIf="loading" class="loading">
+    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+  </div>
+
+  <!-- Users Grid -->
+  <div *ngIf="!loading && filteredUsers.length > 0" class="users-grid">
+    <app-user-card
+      *ngFor="let user of filteredUsers"
+      [user]="user">
+    </app-user-card>
+  </div>
+
+  <!-- Empty state -->
+  <div *ngIf="!loading && filteredUsers.length === 0" class="empty">
+    No users found
+  </div>
+
+</div>

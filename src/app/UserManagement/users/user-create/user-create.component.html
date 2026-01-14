@@ -1,0 +1,98 @@
+<div class="create-page">
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <button mat-button routerLink="/users">← Back</button>
+    <h2>Create User</h2>
+  </div>
+
+  <mat-horizontal-stepper linear class="stepper">
+
+    <!-- Step 1 -->
+    <mat-step [stepControl]="personalForm">
+      <form [formGroup]="personalForm">
+        <ng-template matStepLabel>Personal Details</ng-template>
+
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="name">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Phone</mat-label>
+            <input matInput formControlName="phone">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Date of Birth</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="dob">
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <div class="gender">
+          <mat-radio-group formControlName="gender">
+            <mat-radio-button value="male">Male</mat-radio-button>
+            <mat-radio-button value="female">Female</mat-radio-button>
+          </mat-radio-group>
+        </div>
+
+        <button mat-raised-button color="primary" matStepperNext>
+          Next
+        </button>
+      </form>
+    </mat-step>
+
+    <!-- Step 2 -->
+    <mat-step [stepControl]="kycForm">
+      <form [formGroup]="kycForm">
+        <ng-template matStepLabel>KYC Documents</ng-template>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Aadhaar Number</mat-label>
+          <input matInput formControlName="aadhaar">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>PAN Number</mat-label>
+          <input matInput formControlName="pan">
+        </mat-form-field>
+
+        <button mat-button matStepperPrevious>Back</button>
+        <button mat-raised-button color="primary" matStepperNext>
+          Next
+        </button>
+      </form>
+    </mat-step>
+
+    <!-- Step 3 -->
+    <mat-step [stepControl]="vehicleForm">
+      <form [formGroup]="vehicleForm">
+        <ng-template matStepLabel>Vehicle Details</ng-template>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Vehicle Type</mat-label>
+          <input matInput formControlName="vehicleType">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Vehicle Number</mat-label>
+          <input matInput formControlName="vehicleNumber">
+        </mat-form-field>
+
+        <button mat-button matStepperPrevious>Back</button>
+        <button mat-raised-button color="primary" (click)="submit()">
+          Submit
+        </button>
+      </form>
+    </mat-step>
+
+  </mat-horizontal-stepper>
+</div>

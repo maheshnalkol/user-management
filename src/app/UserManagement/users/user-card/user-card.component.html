@@ -1,0 +1,32 @@
+<mat-card class="user-card">
+
+  <!-- Status dot -->
+  <span
+    class="status-dot"
+    [class.active]="user.status === 'active'"
+    [class.inactive]="user.status === 'inactive'">
+  </span>
+
+  <!-- Avatar -->
+  <div class="avatar-wrapper">
+    <div class="avatar">
+      {{ user.name.charAt(0) }}
+    </div>
+  </div>
+
+  <!-- User info -->
+  <div class="info">
+    <h3>{{ user.name }}</h3>
+    <p class="id">{{ user.username }}</p>
+    <p class="phone">{{ user.phone }}</p>
+  </div>
+
+  <!-- Action -->
+  <button
+    mat-stroked-button
+    class="view-btn"
+    [routerLink]="['/users', user.id]">
+    View Profile
+  </button>
+
+</mat-card>

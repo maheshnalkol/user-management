@@ -1,0 +1,29 @@
+<div class="users-header">
+
+  <div class="left">
+    <h2>User Management</h2>
+    <p class="subtitle">Manage hostel users and roles</p>
+  </div>
+
+  <div class="right">
+
+    <!-- Search -->
+    <mat-form-field appearance="outline" class="search">
+      <mat-icon matPrefix>search</mat-icon>
+      <input
+        matInput
+        placeholder="Search users"
+        (input)="onSearch($event)">
+    </mat-form-field>
+
+    <!-- Add User -->
+    <button
+      mat-raised-button
+      color="primary"
+      routerLink="/users/create">
+      Add User +
+    </button>
+
+  </div>
+
+</div>

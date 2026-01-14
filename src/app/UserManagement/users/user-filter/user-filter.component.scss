@@ -1,0 +1,41 @@
+.filters-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.role-select {
+  width: 220px;
+}
+
+.status-pills {
+  display: flex;
+  gap: 8px;
+}
+
+.pill {
+  border-radius: 20px;
+  padding: 4px 16px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.pill.active {
+  background: #ede9fe;
+  color: #5b21b6;
+  font-weight: 500;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .filters-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .status-pills {
+    flex-wrap: wrap;
+  }
+}

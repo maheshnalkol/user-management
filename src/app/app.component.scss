@@ -1,0 +1,13 @@
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  mat-sidenav {
+    width: 200px;
+  }
+
+  .mobile-menu {
+    display: inline-flex;
+  }
+}
